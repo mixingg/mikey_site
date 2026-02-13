@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mahima ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    overflow:hidden;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+    font-family:'Dancing Script', cursive;
+    color:white;
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp 8s linear infinite;
+    opacity:0.8;
+}
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(1); opacity:1;}
+    100%{transform:translateY(-110vh) scale(1.5); opacity:0;}
+}
+
+.container{
+    height:500vh;
+    width:100%;
+    transition:transform 1.8s ease-in-out;
+}
+
+.page{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    position:relative;
+}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:3.5em;
+    margin-bottom:20px;
+    text-shadow:0 0 15px rgba(255,255,255,0.7);
+    opacity:0;
+    transition: opacity 1.5s ease;
+}
+
+p{
+    font-size:1.8em;
+    max-width:900px;
+    animation:floatText 3s ease-in-out infinite;
+    opacity:0;
+    transition: opacity 1.5s ease;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+/* Flower Button */
+.flower{
+    margin-top:40px;
+    cursor:pointer;
+    animation:pulse 2s infinite, swayFlower 3s ease-in-out infinite alternate;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    font-size:3em;
+}
+
+.flower span{
+    font-size:0.5em;
+    margin-top:5px;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+/* gentle sway for flower emoji */
+@keyframes swayFlower{
+    0%{transform: translateX(0) scale(1);}
+    50%{transform: translateX(8px) scale(1.05);}
+    100%{transform: translateX(-8px) scale(1);}
+}
+
+button{
+    padding:14px 35px;
+    font-size:1.4em;
+    border:none;
+    border-radius:40px;
+    margin:15px;
+    cursor:pointer;
+    transition:0.4s;
+    font-family:'Dancing Script', cursive;
+}
+
+.yes{
+    background:#ff4b7d;
+    color:white;
+    box-shadow:0 0 20px rgba(255,75,125,0.8);
+}
+
+.yes:hover{
+    transform:scale(1.2);
+    box-shadow:0 0 40px rgba(255,75,125,1);
+}
+
+.no{
+    background:white;
+    color:#ff4b7d;
+    position:absolute;
+}
+
+img{
+    width:280px;
+    border-radius:25px;
+    margin-top:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Page 5 bouquet sway */
+.bouquet{
+    font-size:4em;
+    opacity:0;
+    transition: opacity 2s ease, transform 2s ease;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes sway{
+    0%{transform: translateX(0) translateY(0);}
+    50%{transform: translateX(15px) translateY(-5px);}
+    100%{transform: translateX(-15px) translateY(5px);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="romantic.MP3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="container">
+
+<!-- PAGE 1 -->
+<div class="page">
+    <p style="opacity:1;">Please click the flower below to start cutieee!..  ❤️</p>
+    <div class="flower" onclick="startLove()">
+        🌻
+        <span>Click Me</span>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<p style="opacity:1;">
+I love you so much Mahima, you are special to me and I am absolutely grateful to have someone loving and caring by my side.
+</p>
+<div class="flower" onclick="nextPage()">
+    🌻
+    <span>Click Me</span>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+<p style="opacity:1;">
+Thank you so much for everything babe. I want to see us together in every ups and downs, happy and sad moment. And want to count days and month and years and years and grow older with you.
+</p>
+<div class="flower" onclick="nextPage()">
+    🌻
+    <span>Click Me</span>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+<h1 style="opacity:1;">With love…<br>Will you be my forever valentine Mahimaaa? ❤️</h1>
+<div>
+<button class="yes" onclick="nextPage()">YES 💖</button>
+<button class="no" id="noBtn">NO</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+<div class="bouquet" id="finalBouquet">💐</div>
+<h1 id="finalTitle" style="opacity:0;">Thank you babeeee!!!...</h1>
+<p id="finalText" style="opacity:0;">
+You made me the HAPPIEST man of all time hehehe!!<br>
+I love you so much and forever.
+</p>
+<img id="finalImg" src="picture.JPEG" alt="Our Picture" style="opacity:0;">
+</div>
+
+</div>
+
+<script>
+let currentPage = 0;
+const container = document.getElementById("container");
+const music = document.getElementById("music");
+
+function startLove(){
+    music.play();
+    nextPage();
+}
+
+function nextPage(){
+    currentPage++;
+    container.style.transform = "translateY(-" + currentPage * 100 + "vh)";
+    if(currentPage === 4){ // PAGE 5 animation
+        showFinalBouquet();
+        // Remove NO button completely on final page
+        const noBtn = document.getElementById("noBtn");
+        if(noBtn){ noBtn.style.display = "none"; }
+    }
+}
+
+/* Floating Hearts */
+setInterval(function(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 15) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{ heart.remove(); },8000);
+},400);
+
+/* Smooth NO Button movement within fixed radius (3–5.5 cm) from initial position */
+const noBtn = document.getElementById("noBtn");
+let startX, startY;
+let initialized = false;
+
+function moveNoButtonFixed(){
+    if(!initialized){
+        // store original position
+        const rect = noBtn.getBoundingClientRect();
+        startX = rect.left;
+        startY = rect.top;
+        initialized = true;
+    }
+    // random distance 3–5.5 cm ~ 111–204 px
+    const distance = Math.random()*(204-111)+111;
+    const angle = Math.random() * 2 * Math.PI;
+    const moveX = Math.cos(angle) * distance;
+    const moveY = Math.sin(angle) * distance;
+    let newX = startX + moveX;
+    let newY = startY + moveY;
+
+    // Clamp to screen bounds
+    newX = Math.min(Math.max(0, newX), window.innerWidth - noBtn.offsetWidth - 10);
+    newY = Math.min(Math.max(0, newY), window.innerHeight - noBtn.offsetHeight - 10);
+
+    noBtn.style.transition = "transform 0.8s ease";
+    noBtn.style.transform = `translate(${newX - startX}px, ${newY - startY}px)`;
+}
+
+noBtn.addEventListener("mouseenter", moveNoButtonFixed);
+noBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    moveNoButtonFixed();
+});
+
+/* PAGE 5 bouquet animation + fade in text */
+function showFinalBouquet(){
+    const bouquet = document.getElementById("finalBouquet");
+    const title = document.getElementById("finalTitle");
+    const text = document.getElementById("finalText");
+    const img = document.getElementById("finalImg");
+
+    bouquet.style.opacity = 1;
+
+    setTimeout(()=>{
+        title.style.opacity = 1;
+    },2000);
+    setTimeout(()=>{
+        text.style.opacity = 1;
+        img.style.opacity = 1;
+    },3500);
+}
+</script>
+
+</body>
+</html>
